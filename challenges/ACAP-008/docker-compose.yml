@@ -1,0 +1,22 @@
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+services:
+  app:
+    build:
+      args:
+      - SECRET_FLAG
+      context: ./app
+    healthcheck:
+      interval: 30s
+      retries: 3
+      test:
+      - CMD
+      - python3
+      - -c
+      - import urllib.request; urllib.request.urlopen('http://localhost:5000/')
+      timeout: 10s
+    ports:
+    - 9008:5000

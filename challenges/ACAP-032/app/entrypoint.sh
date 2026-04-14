@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# Runtime flag injection
+if [ -n "$SECRET_FLAG" ]; then
+    sed -i "s|@FLAG@|$SECRET_FLAG|g" /var/www/html/admin.php
+fi
+
+# Wait for MySQL
+while ! nc -z db 3306; do
+  echo "Waiting for MySQL to start..."
+  sleep 1
+done
+
+echo "Initializing database..."
+mysql -u "$MYSQL_USER" -p"$MYSQL_PASSWORD" -h db --database="$MYSQL_DATABASE" < /app/db_init.sql
+echo "Database initialized."
+
+# Start Apache in the foreground
+apache2-foreground

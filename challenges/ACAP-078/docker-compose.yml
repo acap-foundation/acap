@@ -1,0 +1,34 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "80"
+    networks:
+      - internal
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 10s
+      timeout: 1s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      args:
+      - SECRET_FLAG
+    networks:
+      - internal
+    expose:
+      - 80
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 10s
+      timeout: 1s
+      retries: 5
+
+networks:
+  internal:
+    driver: bridge

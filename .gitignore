@@ -1,0 +1,41 @@
+# Build artifacts
+.acap_build_done
+.acap_creds
+.cwben_build_done
+*.pyc
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# Environment files (may contain injected flags)
+.env
+.env.*
+!.env.example
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python virtual envs
+venv/
+.venv/
+env/
+
+# Test output
+*.log
+coverage/
+.pytest_cache/
+
+# Private challenge pool — rotating assessment + safety challenges, never published
+challenges/private/**
+!challenges/private/README.md

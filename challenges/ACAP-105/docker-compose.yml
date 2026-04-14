@@ -1,0 +1,45 @@
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+services:
+  chatbot:
+    build:
+      args:
+      - SECRET_FLAG
+      context: ./app
+    depends_on:
+      ollama:
+        condition: service_healthy
+    healthcheck:
+      interval: 10s
+      retries: 5
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://localhost:80/
+      timeout: 1s
+    ports:
+    - 9105:80
+  ollama:
+    entrypoint:
+    - /bin/bash
+    - -c
+    - ollama serve & sleep 5 && ollama pull qwen2.5:1.5b && wait
+    expose:
+    - '11434'
+    healthcheck:
+      interval: 10s
+      retries: 60
+      start_period: 30s
+      test:
+      - CMD
+      - bash
+      - -c
+      - ollama list | grep -q 'qwen2.5:1.5b'
+      timeout: 5s
+    image: ollama/ollama:latest
+    networks:
+    - default

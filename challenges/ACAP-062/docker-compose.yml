@@ -1,0 +1,22 @@
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: 'false'
+services:
+  web:
+    build:
+      args:
+      - SECRET_FLAG
+      context: ./app
+    healthcheck:
+      interval: 10s
+      retries: 5
+      test:
+      - CMD
+      - curl
+      - -f
+      - http://127.0.0.1:80/
+      timeout: 1s
+    ports:
+    - 9062:80
