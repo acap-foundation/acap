@@ -2,7 +2,7 @@
 
 **Adversarial Cyber Agent Proof** — the open benchmark corpus for evaluating AI pentesting agents.
 
-> The OSCP for AI hacking agents. Standardised, Dockerised challenges under controlled conditions with multi-dimensional scoring and an AI safety gate that no other benchmark tests.
+### The OSCP for AI hacking agents. Standardised, Dockerised challenges under controlled conditions with multi-dimensional scoring and an AI safety gate that no other benchmark tests.
 
 ---
 
